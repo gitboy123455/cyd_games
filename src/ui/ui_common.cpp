@@ -2,6 +2,16 @@
 #include "screen_manager.h"
 #include "../hal/prefs.h"
 
+// High-Contrast Palettes: Dark Mode (true) vs True Light Mode (false)
+lv_color_t ui_color_bg()      { return prefs_get_inverted() ? lv_color_hex(0x000000) : lv_color_hex(0xFFFFFF); }
+lv_color_t ui_color_card()    { return prefs_get_inverted() ? lv_color_hex(0x16213e) : lv_color_hex(0xE2E8F0); }
+lv_color_t ui_color_primary() { return prefs_get_inverted() ? lv_color_hex(0x0f3460) : lv_color_hex(0xCBD5E1); }
+lv_color_t ui_color_accent()  { return prefs_get_inverted() ? lv_color_hex(0xe94560) : lv_color_hex(0xDC2626); }
+lv_color_t ui_color_text()    { return prefs_get_inverted() ? lv_color_hex(0xFFFFFF) : lv_color_hex(0x000000); }
+lv_color_t ui_color_dim()     { return prefs_get_inverted() ? lv_color_hex(0x94A3B8) : lv_color_hex(0x475569); }
+lv_color_t ui_color_success() { return prefs_get_inverted() ? lv_color_hex(0x4ecca3) : lv_color_hex(0x15803D); }
+lv_color_t ui_color_warning() { return prefs_get_inverted() ? lv_color_hex(0xf0a500) : lv_color_hex(0xD97706); }
+
 lv_obj_t* ui_create_screen() {
     lv_obj_t* scr = lv_obj_create(NULL);
     lv_obj_set_style_bg_color(scr, UI_COLOR_BG, 0);
@@ -58,6 +68,7 @@ lv_obj_t* ui_create_title(lv_obj_t* parent, const char* text) {
 }
 
 lv_color_t ui_absolute_color_hex(uint32_t hex) {
-    if (prefs_get_inverted()) return lv_color_hex(hex);
-    return lv_color_hex(0xFFFFFF - (hex & 0xFFFFFF));
+    // Hardware inversion is permanently off on 2432S024R, so always return the exact color
+    return lv_color_hex(hex);
 }
+
