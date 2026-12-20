@@ -6,7 +6,7 @@
 
 void backlight_init() {
     ledcSetup(BL_CH, 1000, 8);
-    ledcAttachPin(TFT_BL_PIN, BL_CH);
+    ledcAttachPin(TFT_BL_PIN, HIGH);
     ledcWrite(BL_CH, 255);  // Full brightness
 }
 
