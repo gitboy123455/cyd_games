@@ -91,5 +91,5 @@ lv_disp_t* display_get() {
 }
 
 void display_set_inverted(bool inverted) {
-    tft.invertDisplay(inverted);
+    tft.invertDisplay(!inverted);
 }
