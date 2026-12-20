@@ -74,11 +74,12 @@ static void brightness_cb(lv_event_t* e) {
 static void darkmode_cb(lv_event_t* e) {
     lv_obj_t* sw = lv_event_get_target(e);
     bool dark = lv_obj_has_state(sw, LV_STATE_CHECKED);
-    // On this unit, dark bg requires the panel inverted.
     bool inverted = dark;
     display_set_inverted(inverted);
     prefs_set_inverted(inverted);
+    screen_manager_switch(SCREEN_SETTINGS);  // Immediately redraw Settings in the new high-contrast theme
 }
+
 
 static lv_obj_t* lbl_name_val = nullptr;
 static lv_obj_t* name_overlay = nullptr;
