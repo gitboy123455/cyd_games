@@ -5,9 +5,9 @@
 #define BL_CH  7  // LEDC channel for backlight
 
 void backlight_init() {
-    ledcSetup(BL_CH, 1000, 12);
+    ledcSetup(BL_CH, 1000, 8);
     ledcAttachPin(TFT_BL_PIN, BL_CH);
-    ledcWrite(BL_CH, 4095);  // Full brightness
+    ledcWrite(BL_CH, 255);  // Full brightness
 }
 
 void backlight_set(uint8_t brightness) {
