@@ -30,7 +30,7 @@
 
 /* Themes */
 #define LV_USE_THEME_DEFAULT   1
-#define LV_THEME_DEFAULT_DARK  1
+#define LV_THEME_DEFAULT_DARK  0
 
 /* Features */
 #define LV_USE_ANIM            1
